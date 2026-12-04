@@ -1,10 +1,199 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="da">
 <head>
     <meta charset="UTF-8">
-    <title>Title</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Svanernes Entreprise</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
+<!-- NAVBAR -->
+<header class="navbar">
+    <div class="logo">SVANERNES</div>
+    <nav>
+        <a href="#services">Ydelser</a>
+        <a href="#references">Referencer</a>
+        <a href="#process">Proces</a>
+        <a href="#contact">Kontakt</a>
+    </nav>
+    <a href="#contact" class="button">Få et prisestimat</a>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+    <div class="hero-text">
+        <p class="eyebrow">Naturens håndværk</p>
+        <h1>Vi bygger din vision fra grunden.</h1>
+        <p>Hovedentreprenør i København. Ét firma, ét ansvar, én fast kontaktperson.</p>
+    </div>
+
+    <div class="price-box">
+        <h2>Hvad koster dit projekt?</h2>
+        <p>Vælg opgave, og få et gratis prisestimat</p>
+        <select id="jobSelect"></select>
+        <button id="calculateButton">Beregn pris</button>
+        <p class="small-text">Ca. 2 minutter · uforpligtende · ingen login</p>
+    </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+    <p class="eyebrow dark">Vores kerneområder</p>
+    <h2>Ekspertise i hver detalje</h2>
+    <p>Fra en enkelt opgave til en gennemgribende renovering. Vælg et område for at se, hvad det typisk koster.</p>
+
+    <div class="filters" id="filters">
+        <button class="filter-button active" data-category="all">All</button>
+        <button class="filter-button" data-category="whole-house">Hele boligen</button>
+        <button class="filter-button" data-category="indoor">Indendørs</button>
+        <button class="filter-button" data-category="technical">Teknik</button>
+        <button class="filter-button" data-category="outdoor">Ude</button>
+        <button class="filter-button" data-category="special">Særlige opgaver</button>
+    </div>
+
+    <div class="card-grid" id="cardGrid"></div>
+
+    <div class="other-box">
+        <div>
+            <h3>Står du med noget andet?</h3>
+            <p>Beskriv opgaven med dine egne ord. Vi er hovedentreprenør og løser hele opgaven.</p>
+        </div>
+        <a href="#contact" class="outline-button">Beskriv din opgave</a>
+    </div>
+</section>
+
+<!-- BEFORE / AFTER -->
+<section class="before-after">
+    <div class="before-after-text">
+        <p class="eyebrow">Derfor Svanernes</p>
+        <h2>Se det, før vi bygger det</h2>
+        <p>Ny terrasse eller vinduerne malet i en anden farve? Vi visualiserer ændringen først, så du ved præcis, hvad du siger ja til.</p>
+    </div>
+
+    <div>
+        <div class="before-after-image" id="beforeAfterImage">Før: facaden som den ser ud i dag</div>
+        <div class="toggle">
+            <button class="toggle-button active" id="beforeButton">Før</button>
+            <button class="toggle-button" id="afterButton">Efter</button>
+        </div>
+    </div>
+</section>
+
+<!-- REFERENCES -->
+<section class="references" id="references">
+    <div class="section-header">
+        <div>
+            <p class="eyebrow dark">Vores arbejde</p>
+            <h2>Fra første nedrivning til sidste strøg maling</h2>
+        </div>
+        <a href="references.html" class="outline-button">Se alle referencer</a>
+    </div>
+
+    <div class="reference-grid">
+        <div class="card">
+            <div class="card-image"></div>
+            <div class="card-body">
+                <p class="eyebrow dark">Hus · Greve</p>
+                <h3>Helrenovering i Greve</h3>
+            </div>
+        </div>
+        <div class="card">
+            <div class="card-image"></div>
+            <div class="card-body">
+                <p class="eyebrow dark">Rækkehus · Ishjøj</p>
+                <h3>Ny facade i Ishjøj</h3>
+            </div>
+        </div>
+        <div class="card">
+            <div class="card-image"></div>
+            <div class="card-body">
+                <p class="eyebrow dark">Lejlighed · København</p>
+                <h3>Helrenovering på Vesterbro</h3>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process" id="process">
+    <p class="eyebrow dark">Sådan arbejder vi</p>
+    <h2>Processen</h2>
+
+    <div class="process-grid">
+        <div class="step">
+            <span>01</span>
+            <h3>Første møde</h3>
+            <p>Vi lytter og vurderer opgaven på stedet.</p>
+        </div>
+        <div class="step">
+            <span>02</span>
+            <h3>Visualisering</h3>
+            <p>Du ser forandringen, før vi går i gang.</p>
+        </div>
+        <div class="step">
+            <span>03</span>
+            <h3>Design &amp; tilbud</h3>
+            <p>Tegninger og et gennemsigtigt budget. Ingen overraskelser.</p>
+        </div>
+        <div class="step">
+            <span>04</span>
+            <h3>Udførelse</h3>
+            <p>Fast hold, og du holdes løbende opdateret.</p>
+        </div>
+        <div class="step">
+            <span>05</span>
+            <h3>Nøgleoverdragelse</h3>
+            <p>Fælles gennemgang og tre års mangelperiode.</p>
+        </div>
+    </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+    <div class="contact-info">
+        <p class="eyebrow dark">Kontakt</p>
+        <h2>Start din renovering.</h2>
+        <p>Fortæl kort om dit projekt, så kontakter vi dig og aftaler en uforpligtende snak.</p>
+        <p><strong>Telefon</strong><br>31 31 11 00</p>
+        <p><strong>E-mail</strong><br>kontakt@svanernesentreprise.dk</p>
+        <p><strong>Adresse</strong><br>Kongevej 4, st. th., 2300 København S</p>
+    </div>
+
+    <form class="contact-form" id="contactForm">
+        <label for="name">Navn *</label>
+        <input type="text" id="name" maxlength="50">
+
+        <label for="phone">Telefon *</label>
+        <input type="text" id="phone">
+
+        <label for="email">E-mail *</label>
+        <input type="text" id="email">
+
+        <label for="postalCode">Postnummer *</label>
+        <input type="text" id="postalCode" maxlength="4">
+
+        <label for="description">Hvad drejer det sig om? *</label>
+        <textarea id="description" rows="5" maxlength="1000" placeholder="Fx nyt badeværelse på ca. 6 m² i en lejlighed fra 1930"></textarea>
+
+        <label class="consent">
+            <input type="checkbox" id="consent">
+            Jeg giver samtykke til, at Svanernes Entreprise behandler mine oplysninger for at besvare min henvendelse. *
+        </label>
+
+        <button type="submit">Send forespørgsel</button>
+        <p id="estimateNote" hidden>Dit prisestimat er vedhæftet din forespørgsel.</p>
+        <p id="formMessage"></p>
+    </form>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+    <strong>SVANERNES</strong>
+    <span>Svanernes Entreprise ApS · CVR 46731573</span>
+    <span>Kongevej 4, st. th., 2300 København S</span>
+</footer>
+
+<script src="script.js"></script>
 </body>
 </html>
