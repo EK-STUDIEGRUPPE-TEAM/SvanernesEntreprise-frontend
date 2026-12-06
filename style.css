@@ -1,0 +1,448 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #faf8f3;
+    color: #1a1a1a;
+}
+
+/* NAVBAR */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 40px;
+    background-color: #111111;
+    color: white;
+}
+
+.logo {
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.navbar nav a {
+    color: white;
+    text-decoration: none;
+    margin: 0 12px;
+    font-size: 14px;
+}
+
+.button {
+    background-color: #7a5a1a;
+    color: white;
+    text-decoration: none;
+    padding: 10px 20px;
+    border-radius: 30px;
+    font-size: 14px;
+}
+
+/* HERO */
+.hero {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 40px;
+    padding: 60px 40px;
+    background-color: #111111;
+    color: white;
+}
+
+.hero-text {
+    max-width: 500px;
+}
+
+.hero h1 {
+    font-size: 56px;
+    margin: 10px 0;
+}
+
+.eyebrow {
+    color: #e0c080;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: 12px;
+}
+
+/* PRICE BOX */
+.price-box {
+    background-color: #f0ede4;
+    color: #1a1a1a;
+    padding: 24px;
+    border-radius: 16px;
+    width: 350px;
+}
+
+.price-box select {
+    width: 100%;
+    padding: 12px;
+    margin: 12px 0;
+    border-radius: 8px;
+    border: 1px solid #cccccc;
+}
+
+.price-box button {
+    width: 100%;
+    padding: 12px;
+    background-color: #7a5a1a;
+    color: white;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+}
+
+.small-text {
+    font-size: 12px;
+    color: #666666;
+}
+
+/* SERVICES */
+.services {
+    padding: 60px 40px;
+}
+
+.services h2 {
+    font-size: 40px;
+    margin: 8px 0;
+}
+
+.eyebrow.dark {
+    color: #7a5a1a;
+}
+
+.filters {
+    margin: 24px 0;
+}
+
+.filter-button {
+    padding: 8px 16px;
+    margin-right: 8px;
+    border: 1px solid #cccccc;
+    border-radius: 30px;
+    background-color: white;
+    cursor: pointer;
+}
+
+.filter-button.active {
+    background-color: #1a1a1a;
+    color: white;
+}
+
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+}
+
+.card {
+    background-color: white;
+    border: 1px solid #e5e0d5;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.card-image {
+    height: 100px;
+    background-color: #e8e2d4;
+}
+
+.card-body {
+    padding: 16px;
+}
+
+.card-body h3 {
+    margin: 0 0 8px 0;
+}
+
+.card-body p {
+    font-size: 14px;
+    color: #555555;
+}
+
+.card-link {
+    color: #7a5a1a;
+    font-size: 12px;
+    font-weight: bold;
+    text-transform: uppercase;
+    text-decoration: none;
+}
+
+.other-box {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 24px;
+    padding: 24px;
+    background-color: #f0ede4;
+    border-radius: 12px;
+}
+
+.outline-button {
+    padding: 10px 20px;
+    border: 1px solid #7a5a1a;
+    border-radius: 30px;
+    color: #7a5a1a;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+/* BEFORE / AFTER */
+.before-after {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 40px;
+    padding: 80px 40px;
+    background-color: #0d0d0d;
+    color: white;
+}
+
+.before-after-text {
+    max-width: 400px;
+}
+
+.before-after h2 {
+    font-size: 40px;
+    margin: 8px 0;
+}
+
+.before-after-image {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 600px;
+    height: 250px;
+    background-color: #262619;
+    border-radius: 12px;
+    color: #cccccc;
+    font-size: 14px;
+}
+
+.toggle {
+    margin-top: 16px;
+}
+
+.toggle-button {
+    padding: 8px 20px;
+    border: 1px solid #555555;
+    border-radius: 30px;
+    background-color: transparent;
+    color: white;
+    cursor: pointer;
+}
+
+.toggle-button.active {
+    background-color: white;
+    color: #111111;
+}
+
+/* REFERENCES */
+.references {
+    padding: 60px 40px;
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+}
+
+.section-header h2 {
+    font-size: 36px;
+    margin: 8px 0 0 0;
+}
+
+.reference-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+}
+
+.reference-grid .card-image {
+    height: 200px;
+}
+
+/* PROCESS */
+.process {
+    padding: 60px 40px;
+    background-color: #f3f0e8;
+}
+
+.process h2 {
+    font-size: 40px;
+    margin: 8px 0 24px 0;
+}
+
+.process-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 24px;
+}
+
+.step {
+    border-top: 1px solid #d8d0bc;
+    padding-top: 12px;
+}
+
+.step span {
+    color: #7a5a1a;
+    font-weight: bold;
+    font-size: 12px;
+}
+
+.step p {
+    font-size: 14px;
+    color: #555555;
+}
+
+/* CONTACT */
+.contact {
+    display: flex;
+    justify-content: space-between;
+    gap: 60px;
+    padding: 60px 40px;
+}
+
+.contact-info {
+    max-width: 400px;
+}
+
+.contact-info h2 {
+    font-size: 40px;
+    margin: 8px 0;
+}
+
+.contact-form {
+    flex: 1;
+    max-width: 600px;
+    padding: 24px;
+    background-color: white;
+    border: 1px solid #e5e0d5;
+    border-radius: 16px;
+}
+
+.contact-form label {
+    display: block;
+    margin: 16px 0 6px 0;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.contact-form input[type="text"],
+.contact-form textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #cccccc;
+    border-radius: 8px;
+    font-family: Arial, sans-serif;
+}
+
+.contact-form label.consent {
+    font-weight: normal;
+}
+
+.contact-form button {
+    margin-top: 16px;
+    padding: 12px 28px;
+    background-color: #7a5a1a;
+    color: white;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+}
+
+#formMessage {
+    font-size: 14px;
+}
+
+#formMessage.error {
+    color: #b00020;
+}
+
+#formMessage.success {
+    color: #1b6e2d;
+}
+
+/* FOOTER */
+.footer {
+    display: flex;
+    gap: 32px;
+    padding: 20px 40px;
+    background-color: #0d0d0d;
+    color: #cccccc;
+    font-size: 13px;
+}
+
+.footer strong {
+    color: white;
+}
+
+/* ESTIMATE PAGE */
+.estimate-page {
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 40px 20px;
+}
+
+.estimate-page h1 {
+    font-size: 40px;
+    margin: 8px 0 24px 0;
+}
+
+.estimate-form {
+    padding: 24px;
+    background-color: white;
+    border: 1px solid #e5e0d5;
+    border-radius: 16px;
+}
+
+.estimate-form label {
+    display: block;
+    margin: 16px 0 6px 0;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.estimate-form input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #cccccc;
+    border-radius: 8px;
+}
+
+.estimate-form button {
+    margin-top: 20px;
+    padding: 12px 28px;
+    background-color: #7a5a1a;
+    color: white;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+}
+
+.error {
+    color: #b00020;
+    font-size: 14px;
+}
+
+.result-box {
+    margin-top: 24px;
+    padding: 24px;
+    background-color: #f0ede4;
+    border-radius: 16px;
+}
+
+.result-box .price {
+    font-size: 32px;
+    font-weight: bold;
+    margin: 8px 0;
+}
+
+.result-box .button {
+    display: inline-block;
+    margin-top: 12px;
+}

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Prisestimat - Svanernes Entreprise</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="navbar">
+  <a href="index.html" class="logo">SVANERNES</a>
+  <span>Brug for hjælp? 31 31 11 00</span>
+</header>
+
+<main class="estimate-page">
+  <p class="eyebrow dark">Prisestimat</p>
+  <h1 id="jobTitle">Henter opgave...</h1>
+
+  <form class="estimate-form" id="estimateForm">
+    <label for="quantity">Hvor mange m² (eller enheder) drejer det sig om? *</label>
+    <input type="number" id="quantity" min="1" step="any">
+
+    <div id="questions"></div>
+
+    <button type="submit">Beregn pris</button>
+    <p id="estimateError" class="error"></p>
+  </form>
+
+  <div class="result-box" id="resultBox" hidden>
+    <h2>Dit estimat</h2>
+    <p class="price" id="price"></p>
+    <p id="workingDays"></p>
+    <p id="resultMessage"></p>
+    <a href="index.html#contact" class="button" id="inquiryLink">Send som henvendelse</a>
+  </div>
+</main>
+
+<script src="estimate.js"></script>
+</body>
+</html>
