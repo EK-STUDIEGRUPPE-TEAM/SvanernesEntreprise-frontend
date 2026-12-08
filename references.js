@@ -1,5 +1,6 @@
-// Ret til jeres egen controller-sti, hvis den hedder noget andet
-const API_URL = "http://localhost:8080/api/references";
+// Backendens adresse. Billedstier fra databasen (fx /images/...) hentes også herfra
+const BACKEND_URL = "http://localhost:8080";
+const API_URL = BACKEND_URL + "/api/references";
 
 const grid = document.getElementById("referenceGrid");
 const filters = document.getElementById("referenceFilters");
@@ -65,7 +66,7 @@ function renderReferences(references) {
         // Forsidebilledet er det første billede (laveste sortOrder)
         const cover = reference.images && reference.images[0];
         if (cover) {
-            image.style.backgroundImage = `url("${cover.filepath}")`;
+            image.style.backgroundImage = `url("${BACKEND_URL}${cover.filePath}")`;
             image.style.backgroundSize = "cover";
             image.style.backgroundPosition = "center";
         }
@@ -87,4 +88,3 @@ function renderReferences(references) {
 }
 
 loadReferences();
-h
