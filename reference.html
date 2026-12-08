@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reference · Svanernes Entreprise</title>
+    <link rel="stylesheet" href="style.css">
+    
+
+</head>
+<body>
+
+<!-- NAVBAR -->
+<header class="navbar">
+    <a href="index.html" class="logo">SVANERNES</a>
+    <nav>
+        <a href="index.html#services">Ydelser</a>
+        <a href="references.html">Referencer</a>
+        <a href="index.html#process">Proces</a>
+        <a href="index.html#contact">Kontakt</a>
+    </nav>
+    <a href="index.html#contact" class="button">Få et prisestimat</a>
+</header>
+
+<main class="reference-detail">
+    <a href="references.html" class="back-link">← Alle referencer</a>
+
+    <!-- Vises hvis referencen ikke findes eller ikke kan hentes -->
+    <p id="referenceMessage"></p>
+
+    <!-- Udfyldes af reference.js (F2) -->
+    <article id="referenceContent" hidden>
+        <p class="eyebrow dark" id="referenceJobType"></p>
+        <h1 id="referenceTitle"></h1>
+
+        <div class="reference-meta">
+            <span><strong>Sted:</strong> <span id="referenceCity"></span></span>
+            <span><strong>Årstal:</strong> <span id="referenceYear"></span></span>
+        </div>
+
+        <p class="reference-description" id="referenceDescription"></p>
+
+        <!-- F5: før/efter side om side -->
+        <section id="beforeAfterSection" hidden>
+            <h2>Før og efter</h2>
+            <div class="before-after-pairs" id="beforeAfterPairs"></div>
+        </section>
+
+        <!-- F2: billedgalleri -->
+        <section id="gallerySection" hidden>
+            <h2>Billeder</h2>
+            <div class="gallery" id="gallery"></div>
+        </section>
+
+        <!-- F7: videre til estimering eller kontakt -->
+        <div class="reference-actions">
+            <a href="index.html" class="button" id="estimateLink">Få et prisestimat på en lignende opgave</a>
+            <a href="index.html#contact" class="outline-button" id="contactLink">Kontakt os om en lignende opgave</a>
+        </div>
+    </article>
+</main>
+
+<!-- F3: lightbox -->
+<div class="lightbox" id="lightbox" hidden>
+    <button class="lightbox-close" id="lightboxClose" aria-label="Luk">×</button>
+    <button class="lightbox-prev" id="lightboxPrev" aria-label="Forrige billede">‹</button>
+    <img id="lightboxImage" alt="">
+    <button class="lightbox-next" id="lightboxNext" aria-label="Næste billede">›</button>
+    <p class="lightbox-caption" id="lightboxCaption"></p>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+    <strong>SVANERNES</strong>
+    <span>Svanernes Entreprise ApS · CVR 46731573</span>
+    <span>Kongevej 4, st. th., 2300 København S</span>
+</footer>
+
+<script src="reference.js"></script>
+</body>
+</html>
