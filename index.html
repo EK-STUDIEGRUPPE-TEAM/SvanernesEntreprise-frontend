@@ -63,12 +63,13 @@
     </div>
 </section>
 
-<!-- BEFORE / AFTER -->
+<!-- BEFORE / AFTER (udfyldes af home-references.js med en rigtig reference) -->
 <section class="before-after">
     <div class="before-after-text">
         <p class="eyebrow">Derfor Svanernes</p>
         <h2>Se det, før vi bygger det</h2>
         <p>Ny terrasse eller vinduerne malet i en anden farve? Vi visualiserer ændringen først, så du ved præcis, hvad du siger ja til.</p>
+        <p id="beforeAfterCaption"></p>
     </div>
 
     <div>
@@ -80,7 +81,7 @@
     </div>
 </section>
 
-<!-- REFERENCES -->
+<!-- REFERENCES (de nyeste 3 hentes af home-references.js) -->
 <section class="references" id="references">
     <div class="section-header">
         <div>
@@ -90,29 +91,8 @@
         <a href="references.html" class="outline-button">Se alle referencer</a>
     </div>
 
-    <div class="reference-grid">
-        <div class="card">
-            <div class="card-image"></div>
-            <div class="card-body">
-                <p class="eyebrow dark">Hus · Greve</p>
-                <h3>Helrenovering i Greve</h3>
-            </div>
-        </div>
-        <div class="card">
-            <div class="card-image"></div>
-            <div class="card-body">
-                <p class="eyebrow dark">Rækkehus · Ishjøj</p>
-                <h3>Ny facade i Ishjøj</h3>
-            </div>
-        </div>
-        <div class="card">
-            <div class="card-image"></div>
-            <div class="card-body">
-                <p class="eyebrow dark">Lejlighed · København</p>
-                <h3>Helrenovering på Vesterbro</h3>
-            </div>
-        </div>
-    </div>
+    <div class="reference-grid" id="homeReferenceGrid"></div>
+    <p id="homeReferenceMessage"></p>
 </section>
 
 <!-- PROCESS -->
@@ -195,5 +175,6 @@
 </footer>
 
 <script src="script.js"></script>
+<script src="home-references.js"></script>
 </body>
 </html>
