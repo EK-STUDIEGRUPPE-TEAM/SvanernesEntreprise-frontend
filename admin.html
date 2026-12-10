@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin · Svanernes Entreprise</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="admin-body">
+
+<header class="navbar">
+    <a href="admin.html" class="logo">SVANERNES · ADMIN</a>
+    <nav>
+        <a href="index.html">Se hjemmesiden</a>
+    </nav>
+    <button type="button" id="logoutButton" class="button">Log ud</button>
+</header>
+
+<!-- Mørk top som på forsiden -->
+<section class="hero admin-hero">
+    <div class="hero-text">
+        <p class="eyebrow">Administration</p>
+        <h1>Overblik</h1>
+        <p>Logget ind som <span id="currentUser" class="current-user"></span></p>
+    </div>
+</section>
+
+<main class="admin-page">
+
+    <div class="filters admin-tabs" role="tablist">
+        <button class="filter-button active" data-tab="inquiries" role="tab">Henvendelser</button>
+        <button class="filter-button" data-tab="references" role="tab">Referencer</button>
+        <button class="filter-button" data-tab="users" role="tab" id="usersTabButton" hidden>Brugere</button>
+    </div>
+
+    <section id="inquiriesTab" class="admin-tab">
+        <div class="section-header">
+            <div>
+                <p class="eyebrow dark">Fra kunder</p>
+                <h2>Henvendelser</h2>
+            </div>
+            <select id="inquiryStatusFilter" aria-label="Vis status">
+                <option value="all">Alle statusser</option>
+                <option value="NEW">Ny</option>
+                <option value="IN_PROGRESS">I gang</option>
+                <option value="CLOSED">Lukket</option>
+            </select>
+        </div>
+
+        <div class="table-wrapper">
+            <table class="admin-table">
+                <thead>
+                <tr>
+                    <th>Modtaget</th>
+                    <th>Kunde</th>
+                    <th>Opgave</th>
+                    <th>Beskrivelse</th>
+                    <th>Status</th>
+                </tr>
+                </thead>
+
+                <tbody id="inquiryTableBody"></tbody>
+            </table>
+        </div>
+        <p id="inquiryMessage"></p>
+    </section>
+
+
+    <section id="referencesTab" class="admin-tab" hidden>
+        <div class="section-header">
+            <div>
+                <p class="eyebrow dark">Vores arbejde</p>
+                <h2>Referencer</h2>
+            </div>
+            <button type="button" id="newReferenceButton" class="outline-button">+ Ny reference</button>
+        </div>
+
+        <form id="referenceForm" class="admin-form" hidden novalidate>
+            <h3 id="referenceFormTitle">Ny reference</h3>
+            <input type="hidden" id="referenceId">
+
+            <label for="referenceTitle">Titel</label>
+            <input type="text" id="referenceTitle" maxlength="100" required>
+
+            <label for="referenceDescription">Beskrivelse</label>
+            <textarea id="referenceDescription" maxlength="255" rows="3"></textarea>
+
+            <div class="form-row">
+                <div>
+                    <label for="referenceCity">By</label>
+                    <input type="text" id="referenceCity" maxlength="100" required>
+                </div>
+                <div>
+                    <label for="referenceYear">Årstal</label>
+                    <input type="number" id="referenceYear" min="1900" max="2100" required>
+                </div>
+                <div>
+                    <label for="referenceJobType">Opgavetype</label>
+                    <select id="referenceJobType" required></select>
+                </div>
+            </div>
+
+            <label class="checkbox-label">
+                <input type="checkbox" id="referenceVisible" checked>
+                Vis på hjemmesiden
+            </label>
+
+            <div class="form-actions">
+                <button type="submit">Gem</button>
+                <button type="button" id="cancelReferenceButton" class="outline-button">Annuller</button>
+            </div>
+            <p id="referenceFormMessage" class="error" role="alert"></p>
+        </form>
+
+        <div class="table-wrapper">
+            <table class="admin-table">
+                <thead>
+                <tr>
+                    <th>Titel</th>
+                    <th>Opgavetype</th>
+                    <th>By</th>
+                    <th>År</th>
+                    <th>Synlig</th>
+                    <th></th>
+                </tr>
+                </thead>
+                <tbody id="referenceTableBody"></tbody>
+            </table>
+        </div>
+        <p id="referenceMessage"></p>
+    </section>
+
+    <section id="usersTab" class="admin-tab" hidden>
+        <div class="section-header">
+            <div>
+                <p class="eyebrow dark">Adgang</p>
+                <h2>Brugere</h2>
+            </div>
+        </div>
+
+        <form id="userForm" class="admin-form" novalidate>
+            <h3>Opret bruger</h3>
+            <div class="form-row">
+                <div>
+                    <label for="userEmail">Email</label>
+                    <input type="email" id="userEmail" autocomplete="off" required>
+                </div>
+                <div>
+                    <label for="userPassword">Password (mindst 8 tegn)</label>
+                    <input type="password" id="userPassword" minlength="8" autocomplete="new-password" required>
+                </div>
+                <div>
+                    <label for="userRole">Rolle</label>
+                    <select id="userRole">
+                        <option value="MEDARBEJDER">Medarbejder</option>
+                        <option value="ADMIN">Admin</option>
+                    </select>
+                </div>
+            </div>
+            <div class="form-actions">
+                <button type="submit">Opret bruger</button>
+            </div>
+            <p id="userFormMessage" role="alert"></p>
+        </form>
+
+        <div class="table-wrapper">
+            <table class="admin-table">
+                <thead>
+                <tr>
+                    <th>Email</th>
+                    <th>Rolle</th>
+                </tr>
+                </thead>
+                <tbody id="userTableBody"></tbody>
+            </table>
+        </div>
+        <p id="userMessage"></p>
+    </section>
+
+</main>
+
+<footer class="footer">
+    <strong>SVANERNES</strong>
+    <span>Svanernes Entreprise ApS · CVR 46731573</span>
+    <span>Kongevej 4, st. th., 2300 København S</span>
+</footer>
+
+<script src="admin.js"></script>
+</body>
+</html>
