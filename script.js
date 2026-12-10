@@ -52,23 +52,25 @@ const cardGrid = document.getElementById("cardGrid");
 const filterButtons = document.querySelectorAll(".filter-button");
 
 // Build the cards. If category is "all", show every service
-function showCards(category){
-    cardGrid.innerHTML = "";
+function showCards(category) {
+    let cardsHtml = "";
 
     for (const service of services) {
         if (category === "all" || service.category === category) {
-            cardGrid.innerHTML += `
-                <a href="#priceBox" class="card"</a>
+            cardsHtml += `
+                <a href="#contact" class="card" data-title="${service.title}">
                     <div class="card-image" style="background-image: url('${service.image}')"></div>
                     <div class="card-body">
                         <h3>${service.title}</h3>
                         <p>${service.text}</p>
-                        <span class="card-link">Se pris og tid →</span>
+                        <span class="card-link">Få et tilbud →</span>
                     </div>
-                </div>
+                </a>
             `;
         }
     }
+
+    cardGrid.innerHTML = cardsHtml;
 }
 
 //Clicking a filter button
@@ -143,4 +145,11 @@ contactForm.addEventListener("submit", function (event) {
             formMessage.textContent = "Kunne ikke kontakte serveren. Prøv igen senere.";
             formMessage.className = "error";
         });
+});
+
+// When a card is clicked, write the service in the contact form
+cardGrid.addEventListener("click", function (event) {
+    const card = event.target.closest(".card");
+    if (card === null) return;
+    document.getElementById("description").value = "Jeg er interesseret i: " + card.dataset.title;
 });
