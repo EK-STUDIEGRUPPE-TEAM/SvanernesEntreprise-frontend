@@ -34,18 +34,18 @@ calculateButton.addEventListener("click", function () {
 
 // The 12 services shown on the front page
 const services = [
-    { title: "Helrenovering", text: "Hele boligen, fra gulv til loft, som ét samlet projekt.", category: "whole-house" },
-    { title: "Tilbygning", text: "Sømløse udvidelser, der skaber ny plads og varig værdi.", category: "whole-house" },
-    { title: "Køkken & bad", text: "Skræddersyede køkkener og bad i høj finish med naturmaterialer.", category: "indoor" },
-    { title: "Tømrer & maler", text: "Gulve, vægge, døre og maling af vægge, lofter og træværk.", category: "indoor" },
-    { title: "Indretning", text: "Rum, lys og materialer med tilknyttet indretningskonsulent.", category: "indoor" },
-    { title: "El & VVS", text: "Installation, eltavler, ladestandere, varme og vand. Udføres af autoriserede installatører.", category: "technical" },
-    { title: "Energirenovering", text: "Varmepumper, isolering og nye vinduer, der sænker forbruget.", category: "technical" },
-    { title: "Facade & tag", text: "Facade- og tagrenovering, der løfter udtryk, holdbarhed og indeklima.", category: "outdoor" },
-    { title: "Anlæg & udearealer", text: "Terrasse, indkørsel, hegn, fliser og beplantning.", category: "outdoor" },
-    { title: "Nedrivning", text: "Selektiv og sikker nedrivning med styr på sortering.", category: "special" },
-    { title: "Asbestsanering", text: "Sikker kortlægning og fjernelse efter gældende regler.", category: "special" },
-    { title: "Forsikringsskader", text: "Vand, brand og storm. Vi taler direkte med dit forsikringsselskab.", category: "special" }
+    { title: "Helrenovering", text: "Hele boligen, fra gulv til loft, som ét samlet projekt.", category: "whole-house", image: "images/house renovation.jpg"  },
+    { title: "Tilbygning", text: "Sømløse udvidelser, der skaber ny plads og varig værdi.", category: "whole-house", image: "images/house extension.jpg" },
+    { title: "Køkken & bad", text: "Skræddersyede køkkener og bad i høj finish med naturmaterialer.", category: "indoor", image: "images/kitchen-bath.jpg" },
+    { title: "Tømrer & maler", text: "Gulve, vægge, døre og maling af vægge, lofter og træværk.", category: "indoor", image: "images/carpenter.jpg" },
+    { title: "Indretning", text: "Rum, lys og materialer med tilknyttet indretningskonsulent.", category: "indoor", image: "images/interior.jpg" },
+    { title: "El & VVS", text: "Installation, eltavler, ladestandere, varme og vand. Udføres af autoriserede installatører.", category: "technical", image: "images/electric-plumbing.jpg" },
+    { title: "Energirenovering", text: "Varmepumper, isolering og nye vinduer, der sænker forbruget.", category: "technical", image: "images/energy.jpg" },
+    { title: "Facade & tag", text: "Facade- og tagrenovering, der løfter udtryk, holdbarhed og indeklima.", category: "outdoor", image: "images/facade.jpg" },
+    { title: "Anlæg & udearealer", text: "Terrasse, indkørsel, hegn, fliser og beplantning.", category: "outdoor", image: "images/outdoor.jpg" },
+    { title: "Nedrivning", text: "Selektiv og sikker nedrivning med styr på sortering.", category: "special", image: "images/demolition.jpg" },
+    { title: "Asbestsanering", text: "Sikker kortlægning og fjernelse efter gældende regler.", category: "special", image: "images/asbestos.jpg" },
+    { title: "Forsikringsskader", text: "Vand, brand og storm. Vi taler direkte med dit forsikringsselskab.", category: "special", image: "images/insurance.jpg" }
 ];
 
 const cardGrid = document.getElementById("cardGrid");
@@ -58,12 +58,12 @@ function showCards(category){
     for (const service of services) {
         if (category === "all" || service.category === category) {
             cardGrid.innerHTML += `
-                <div class="card">
-                    <div class="card-image"></div>
+                <a href="#priceBox" class="card"</a>
+                    <div class="card-image" style="background-image: url('${service.image}')"></div>
                     <div class="card-body">
                         <h3>${service.title}</h3>
                         <p>${service.text}</p>
-                        <a href="estimate.html" class="card-link">Se pris og tid →</a>
+                        <span class="card-link">Se pris og tid →</span>
                     </div>
                 </div>
             `;
