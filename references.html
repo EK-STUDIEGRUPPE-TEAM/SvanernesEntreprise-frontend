@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Referencer · Svanernes Entreprise</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="navbar">
+    <a href="index.html" class="logo">SVANERNES</a>
+    <nav>
+        <a href="index.html#services">Ydelser</a>
+        <a href="references.html">Referencer</a>
+        <a href="index.html#process">Proces</a>
+        <a href="index.html#contact">Kontakt</a>
+    </nav>
+    <a href="index.html#contact" class="button">Få et prisestimat</a>
+</header>
+
+<!-- REFERENCE-OVERSIGT (F1 + F4) -->
+<section class="references" id="references">
+    <div class="section-header">
+        <div>
+            <p class="eyebrow dark">Vores arbejde</p>
+            <h2>Alle referencer</h2>
+            <p>Se et udvalg af de opgaver, vi har løst. Vælg en opgavetype for kun at se relevante eksempler.</p>
+        </div>
+    </div>
+
+    <!-- Filterknapper bygges af references.js ud fra opgavetyperne i data -->
+    <div class="filters" id="referenceFilters">
+        <button class="filter-button active" data-job-type="all">Alle</button>
+    </div>
+
+    <!-- Kortene indsættes af references.js -->
+    <div class="reference-grid" id="referenceGrid"></div>
+
+    <p id="referenceMessage"></p>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+    <strong>SVANERNES</strong>
+    <span>Svanernes Entreprise ApS · CVR 46731573</span>
+    <span>Kongevej 4, st. th., 2300 København S</span>
+</footer>
+
+<script src="references.js"></script>
+</body>
+</html>

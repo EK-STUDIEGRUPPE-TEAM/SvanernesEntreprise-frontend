@@ -446,3 +446,130 @@ body {
     display: inline-block;
     margin-top: 12px;
 }
+
+.reference-detail {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 48px 24px;
+}
+
+.back-link {
+    display: inline-block;
+    margin-bottom: 24px;
+}
+
+.reference-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 24px;
+    margin: 16px 0 32px;
+}
+
+.reference-description {
+    max-width: 70ch;
+    line-height: 1.6;
+}
+
+.before-after-pairs {
+    display: grid;
+    gap: 24px;
+    margin: 24px 0 48px;
+}
+
+.before-after-pair {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.before-after-pair figure {
+    margin: 0;
+}
+
+.before-after-pair figcaption {
+    font-weight: bold;
+    margin-bottom: 6px;
+}
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 12px;
+    margin: 24px 0 48px;
+}
+
+.gallery button, .before-after-pair button {
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: zoom-in;
+    width: 100%;
+}
+
+.gallery img, .before-after-pair img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    display: block;
+}
+
+.reference-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.lightbox {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.9);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+.lightbox[hidden] {
+    display: none;
+}
+
+.lightbox img {
+    max-width: 90vw;
+    max-height: 80vh;
+    object-fit: contain;
+}
+
+.lightbox-caption {
+    position: absolute;
+    bottom: 24px;
+    color: #fff;
+    text-align: center;
+    width: 100%;
+}
+
+.lightbox-close, .lightbox-prev, .lightbox-next {
+    position: absolute;
+    background: none;
+    border: 0;
+    color: #fff;
+    font-size: 2.5rem;
+    cursor: pointer;
+    padding: 16px;
+}
+
+.lightbox-close {
+    top: 8px;
+    right: 16px;
+}
+
+.lightbox-prev {
+    left: 8px;
+}
+
+.lightbox-next {
+    right: 8px;
+}
+
+@media (max-width: 600px) {
+    .before-after-pair { grid-template-columns: 1fr; }
+}
