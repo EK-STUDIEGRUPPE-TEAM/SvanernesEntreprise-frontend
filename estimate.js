@@ -7,10 +7,13 @@ const price = document.getElementById("price");
 const workingDays = document.getElementById("workingDays");
 const resultMessage = document.getElementById("resultMessage");
 const inquiryLink = document.getElementById("inquiryLink");
+const workCostsSection = document.getElementById("workCostsSection");
+const workCostsDiv = document.getElementById("workCosts");
 
 // Read jobTypeId from the address, e.g. estimate.html?jobTypeId=1
 const params = new URLSearchParams(window.location.search);
 const jobTypeId = params.get("jobTypeId");
+
 
 // Get the job type and show its title and guided questions
 fetch("http://localhost:8080/api/job-types/" + jobTypeId)
@@ -86,16 +89,23 @@ estimateForm.addEventListener("submit", function (event) {
 // Show the estimate (US24, US19) or the inspection message (US20)
 function showResult(estimate) {
     resultBox.hidden = false;
+    // Fjerner tidligere lønopdeling
+    workCostsSection.hidden = true;
+    workCostsDiv.textContent = "";
 
     if (estimate.needsInspection) {
         price.textContent = "";
         workingDays.textContent = "";
         resultMessage.textContent = estimate.message;
     } else {
+        // Viser prisintervallet inkl. moms
         price.textContent = estimate.priceMin.toLocaleString("da-DK") + " - "
-            + estimate.priceMax.toLocaleString("da-DK") + " kr.";
+            + estimate.priceMax.toLocaleString("da-DK") + " kr. inkl. moms";
+
         workingDays.textContent = "Forventet tid: ca. " + estimate.workingDays + " arbejdsdage";
-        resultMessage.textContent = "Prisen er vejledende. Vi aftaler altid en besigtigelse før et endeligt tilbud.";
+        // Viser information om prisestimatet fra backenden
+        resultMessage.textContent = estimate.message;
+        showWorkCosts(estimate.workCosts);
     }
 
     // Send the estimate id and job type id with the customer to the contact form (US21)
@@ -104,4 +114,30 @@ function showResult(estimate) {
         link = link + "&estimateId=" + estimate.estimateId;
     }
     inquiryLink.href = link + "#contact";
+}
+// Viser arbejdslønnen opdelt på opgave og faggruppe
+function showWorkCosts(workCosts) {
+
+    if (!workCosts || workCosts.length === 0) {
+        return;
+    }
+
+    for (const workCost of workCosts) {
+
+        const description = document.createElement("p");
+
+        description.textContent =
+            workCost.jobType + " - " +
+            workCost.tradeGroup + ": " +
+            workCost.hours.toLocaleString("da-DK", {
+                maximumFractionDigits: 2
+            }) + " timer - " +
+            workCost.price.toLocaleString("da-DK", {
+                maximumFractionDigits: 2
+            }) + " kr. inkl. moms";
+
+        workCostsDiv.appendChild(description);
+    }
+
+    workCostsSection.hidden = false;
 }
