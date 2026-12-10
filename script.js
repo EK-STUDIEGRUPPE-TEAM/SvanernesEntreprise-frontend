@@ -103,10 +103,73 @@ afterButton.addEventListener("click", function () {
 
 const contactForm = document.getElementById("contactForm");
 const formMessage = document.getElementById("formMessage");
+const imagesInput = document.getElementById("images");
+const imagesMessage = document.getElementById("imagesMessage");
+
+const MAX_IMAGES = 5;
+const MAX_IMAGE_SIZE = 10 * 1024 * 1024; // 10 MB
+
+// Tjekker billederne, så kunden får besked med det samme
+function checkImages() {
+    imagesMessage.textContent = "";
+
+    if (imagesInput.files.length > MAX_IMAGES) {
+        imagesMessage.textContent = "Du kan højst vedhæfte " + MAX_IMAGES + " billeder.";
+        return false;
+    }
+
+    for (const file of imagesInput.files) {
+        if (file.size > MAX_IMAGE_SIZE) {
+            imagesMessage.textContent = "Billedet " + file.name + " er for stort. Hvert billede må højst være 10 MB.";
+            return false;
+        }
+    }
+    return true;
+}
+
+imagesInput.addEventListener("change", checkImages);
+
+function showSuccess(text) {
+    formMessage.textContent = text;
+    formMessage.className = "success";
+    contactForm.reset();
+}
+
+// Sender billederne til den henvendelse, der lige er oprettet
+function uploadImages(inquiryId) {
+    const formData = new FormData();
+    for (const file of imagesInput.files) {
+        formData.append("files", file);
+    }
+
+    fetch("http://localhost:8080/api/inquiries/" + inquiryId + "/attachments", {
+        method: "POST",
+        body: formData
+    })
+        .then(function (response) {
+            if (response.ok) {
+                showSuccess("Tak! Vi har modtaget din forespørgsel og dine billeder og kontakter dig snart.");
+            } else {
+                // Backend sender fejlen som tekst, fx "Du kan højst vedhæfte 5 billeder."
+                response.text().then(function (message) {
+                    formMessage.textContent = "Din forespørgsel er sendt, men billederne kunne ikke vedhæftes. " + message;
+                    formMessage.className = "error";
+                });
+            }
+        })
+        .catch(function (error) {
+            formMessage.textContent = "Din forespørgsel er sendt, men billederne kunne ikke vedhæftes. Prøv igen senere.";
+            formMessage.className = "error";
+        });
+}
 
 contactForm.addEventListener("submit", function (event) {
     // Stop the browser from reloading the page
     event.preventDefault();
+
+    if (!checkImages()) {
+        return;
+    }
 
     // Build the object the backend expects (see InquiryRequest)
     const inquiry = {
@@ -128,9 +191,14 @@ contactForm.addEventListener("submit", function (event) {
     })
         .then(function (response) {
             if (response.ok) {
-                formMessage.textContent = "Tak! Vi har modtaget din forespørgsel og kontakter dig snart.";
-                formMessage.className = "success";
-                contactForm.reset();
+                // Backend sender id'et på den nye henvendelse tilbage, så billederne kan kobles på
+                response.json().then(function (savedInquiry) {
+                    if (imagesInput.files.length > 0) {
+                        uploadImages(savedInquiry.id);
+                    } else {
+                        showSuccess("Tak! Vi har modtaget din forespørgsel og kontakter dig snart.");
+                    }
+                });
             } else {
                 // The backend sends the error as plain text, e.g. "Mangler navn"
                 response.text().then(function (message) {

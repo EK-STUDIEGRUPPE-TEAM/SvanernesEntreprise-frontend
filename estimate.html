@@ -23,9 +23,23 @@
 
     <div id="questions"></div>
 
+    <!-- Fri beskrivelse: kunden skriver med egne ord -->
+    <label for="description">Beskriv opgaven med dine egne ord (valgfrit)</label>
+    <textarea id="description" rows="4" maxlength="1000" placeholder="Fx gammelt tæppe skal fjernes først, og rummet ligger på 2. sal"></textarea>
+
+    <!-- Opfølgende spørgsmål, hvis beskrivelsen er uklar -->
+    <div id="followUpQuestions"></div>
+
     <button type="submit">Beregn pris</button>
     <p id="estimateError" class="error"></p>
   </form>
+
+  <!-- Vises hvis firmaet ikke udfører opgaven -->
+  <div class="result-box" id="rejectBox" hidden>
+    <h2>Den opgave udfører vi desværre ikke</h2>
+    <p id="rejectMessage"></p>
+    <a href="index.html#contact" class="button">Gå til kontaktformularen</a>
+  </div>
 
   <div class="result-box" id="resultBox" hidden>
     <h2>Dit estimat</h2>
