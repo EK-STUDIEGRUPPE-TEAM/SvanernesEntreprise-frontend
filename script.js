@@ -34,41 +34,43 @@ calculateButton.addEventListener("click", function () {
 
 // The 12 services shown on the front page
 const services = [
-    { title: "Helrenovering", text: "Hele boligen, fra gulv til loft, som ét samlet projekt.", category: "whole-house" },
-    { title: "Tilbygning", text: "Sømløse udvidelser, der skaber ny plads og varig værdi.", category: "whole-house" },
-    { title: "Køkken & bad", text: "Skræddersyede køkkener og bad i høj finish med naturmaterialer.", category: "indoor" },
-    { title: "Tømrer & maler", text: "Gulve, vægge, døre og maling af vægge, lofter og træværk.", category: "indoor" },
-    { title: "Indretning", text: "Rum, lys og materialer med tilknyttet indretningskonsulent.", category: "indoor" },
-    { title: "El & VVS", text: "Installation, eltavler, ladestandere, varme og vand. Udføres af autoriserede installatører.", category: "technical" },
-    { title: "Energirenovering", text: "Varmepumper, isolering og nye vinduer, der sænker forbruget.", category: "technical" },
-    { title: "Facade & tag", text: "Facade- og tagrenovering, der løfter udtryk, holdbarhed og indeklima.", category: "outdoor" },
-    { title: "Anlæg & udearealer", text: "Terrasse, indkørsel, hegn, fliser og beplantning.", category: "outdoor" },
-    { title: "Nedrivning", text: "Selektiv og sikker nedrivning med styr på sortering.", category: "special" },
-    { title: "Asbestsanering", text: "Sikker kortlægning og fjernelse efter gældende regler.", category: "special" },
-    { title: "Forsikringsskader", text: "Vand, brand og storm. Vi taler direkte med dit forsikringsselskab.", category: "special" }
+    { title: "Helrenovering", text: "Hele boligen, fra gulv til loft, som ét samlet projekt.", category: "whole-house", image: "images/house renovation.jpg"  },
+    { title: "Tilbygning", text: "Sømløse udvidelser, der skaber ny plads og varig værdi.", category: "whole-house", image: "images/house extension.jpg" },
+    { title: "Køkken & bad", text: "Skræddersyede køkkener og bad i høj finish med naturmaterialer.", category: "indoor", image: "images/kitchen-bath.jpg" },
+    { title: "Tømrer & maler", text: "Gulve, vægge, døre og maling af vægge, lofter og træværk.", category: "indoor", image: "images/carpenter.jpg" },
+    { title: "Indretning", text: "Rum, lys og materialer med tilknyttet indretningskonsulent.", category: "indoor", image: "images/interior.jpg" },
+    { title: "El & VVS", text: "Installation, eltavler, ladestandere, varme og vand. Udføres af autoriserede installatører.", category: "technical", image: "images/electric-plumbing.jpg" },
+    { title: "Energirenovering", text: "Varmepumper, isolering og nye vinduer, der sænker forbruget.", category: "technical", image: "images/energy.jpg" },
+    { title: "Facade & tag", text: "Facade- og tagrenovering, der løfter udtryk, holdbarhed og indeklima.", category: "outdoor", image: "images/facade.jpg" },
+    { title: "Anlæg & udearealer", text: "Terrasse, indkørsel, hegn, fliser og beplantning.", category: "outdoor", image: "images/outdoor.jpg" },
+    { title: "Nedrivning", text: "Selektiv og sikker nedrivning med styr på sortering.", category: "special", image: "images/demolition.jpg" },
+    { title: "Asbestsanering", text: "Sikker kortlægning og fjernelse efter gældende regler.", category: "special", image: "images/asbestos.jpg" },
+    { title: "Forsikringsskader", text: "Vand, brand og storm. Vi taler direkte med dit forsikringsselskab.", category: "special", image: "images/insurance.jpg" }
 ];
 
 const cardGrid = document.getElementById("cardGrid");
 const filterButtons = document.querySelectorAll(".filter-button");
 
 // Build the cards. If category is "all", show every service
-function showCards(category){
-    cardGrid.innerHTML = "";
+function showCards(category) {
+    let cardsHtml = "";
 
     for (const service of services) {
         if (category === "all" || service.category === category) {
-            cardGrid.innerHTML += `
-                <div class="card">
-                    <div class="card-image"></div>
+            cardsHtml += `
+                <a href="#contact" class="card" data-title="${service.title}">
+                    <div class="card-image" style="background-image: url('${service.image}')"></div>
                     <div class="card-body">
                         <h3>${service.title}</h3>
                         <p>${service.text}</p>
-                        <a href="estimate.html" class="card-link">Se pris og tid →</a>
+                        <span class="card-link">Få et tilbud →</span>
                     </div>
-                </div>
+                </a>
             `;
         }
     }
+
+    cardGrid.innerHTML = cardsHtml;
 }
 
 //Clicking a filter button
@@ -103,10 +105,73 @@ afterButton.addEventListener("click", function () {
 
 const contactForm = document.getElementById("contactForm");
 const formMessage = document.getElementById("formMessage");
+const imagesInput = document.getElementById("images");
+const imagesMessage = document.getElementById("imagesMessage");
+
+const MAX_IMAGES = 5;
+const MAX_IMAGE_SIZE = 10 * 1024 * 1024; // 10 MB
+
+// Tjekker billederne, så kunden får besked med det samme
+function checkImages() {
+    imagesMessage.textContent = "";
+
+    if (imagesInput.files.length > MAX_IMAGES) {
+        imagesMessage.textContent = "Du kan højst vedhæfte " + MAX_IMAGES + " billeder.";
+        return false;
+    }
+
+    for (const file of imagesInput.files) {
+        if (file.size > MAX_IMAGE_SIZE) {
+            imagesMessage.textContent = "Billedet " + file.name + " er for stort. Hvert billede må højst være 10 MB.";
+            return false;
+        }
+    }
+    return true;
+}
+
+imagesInput.addEventListener("change", checkImages);
+
+function showSuccess(text) {
+    formMessage.textContent = text;
+    formMessage.className = "success";
+    contactForm.reset();
+}
+
+// Sender billederne til den henvendelse, der lige er oprettet
+function uploadImages(inquiryId) {
+    const formData = new FormData();
+    for (const file of imagesInput.files) {
+        formData.append("files", file);
+    }
+
+    fetch("http://localhost:8080/api/inquiries/" + inquiryId + "/attachments", {
+        method: "POST",
+        body: formData
+    })
+        .then(function (response) {
+            if (response.ok) {
+                showSuccess("Tak! Vi har modtaget din forespørgsel og dine billeder og kontakter dig snart.");
+            } else {
+                // Backend sender fejlen som tekst, fx "Du kan højst vedhæfte 5 billeder."
+                response.text().then(function (message) {
+                    formMessage.textContent = "Din forespørgsel er sendt, men billederne kunne ikke vedhæftes. " + message;
+                    formMessage.className = "error";
+                });
+            }
+        })
+        .catch(function (error) {
+            formMessage.textContent = "Din forespørgsel er sendt, men billederne kunne ikke vedhæftes. Prøv igen senere.";
+            formMessage.className = "error";
+        });
+}
 
 contactForm.addEventListener("submit", function (event) {
     // Stop the browser from reloading the page
     event.preventDefault();
+
+    if (!checkImages()) {
+        return;
+    }
 
     // Build the object the backend expects (see InquiryRequest)
     const inquiry = {
@@ -128,9 +193,14 @@ contactForm.addEventListener("submit", function (event) {
     })
         .then(function (response) {
             if (response.ok) {
-                formMessage.textContent = "Tak! Vi har modtaget din forespørgsel og kontakter dig snart.";
-                formMessage.className = "success";
-                contactForm.reset();
+                // Backend sender id'et på den nye henvendelse tilbage, så billederne kan kobles på
+                response.json().then(function (savedInquiry) {
+                    if (imagesInput.files.length > 0) {
+                        uploadImages(savedInquiry.id);
+                    } else {
+                        showSuccess("Tak! Vi har modtaget din forespørgsel og kontakter dig snart.");
+                    }
+                });
             } else {
                 // The backend sends the error as plain text, e.g. "Mangler navn"
                 response.text().then(function (message) {
@@ -143,4 +213,11 @@ contactForm.addEventListener("submit", function (event) {
             formMessage.textContent = "Kunne ikke kontakte serveren. Prøv igen senere.";
             formMessage.className = "error";
         });
+});
+
+// When a card is clicked, write the service in the contact form
+cardGrid.addEventListener("click", function (event) {
+    const card = event.target.closest(".card");
+    if (card === null) return;
+    document.getElementById("description").value = "Jeg er interesseret i: " + card.dataset.title;
 });
