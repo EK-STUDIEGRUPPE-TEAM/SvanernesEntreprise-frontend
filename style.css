@@ -365,14 +365,6 @@ body {
     font-size: 14px;
 }
 
-#formMessage.error {
-    color: #b00020;
-}
-
-#formMessage.success {
-    color: #1b6e2d;
-}
-
 /* FOOTER */
 .footer {
     display: flex;
@@ -399,14 +391,17 @@ body {
     margin: 8px 0 24px 0;
 }
 
-.estimate-form {
+.estimate-form,
+.admin-form {
     padding: 24px;
     background-color: white;
     border: 1px solid #e5e0d5;
     border-radius: 16px;
 }
 
-.estimate-form label {
+.estimate-form label,
+.admin-form label,
+.login-box label {
     display: block;
     margin: 16px 0 6px 0;
     font-weight: bold;
@@ -441,6 +436,11 @@ body {
 
 .error {
     color: #b00020;
+    font-size: 14px;
+}
+
+.success {
+    color: #1b6e2d;
     font-size: 14px;
 }
 
@@ -623,30 +623,9 @@ body {
     font-size: 20px;
 }
 
-.login-box label {
-    display: block;
-    margin: 16px 0 6px 0;
-    font-weight: bold;
-    font-size: 14px;
-}
-
-.login-box input {
-    width: 100%;
-    padding: 12px;
-    border: 1px solid #cccccc;
-    border-radius: 8px;
-    font-family: Arial, sans-serif;
-    font-size: 14px;
-}
-
 .login-box button {
     margin-top: 20px;
     font-size: 14px;
-}
-
-.login-box button:disabled {
-    opacity: 0.6;
-    cursor: wait;
 }
 
 /* ADMIN: SIDE OG FANER */
@@ -692,26 +671,16 @@ button.outline-button {
     background-color: white;
 }
 
-/* ADMIN: FORMULARER */
+/* ADMIN: FORMULARER (boks og labels deles med .estimate-form længere oppe) */
 .admin-form {
     margin-bottom: 32px;
-    padding: 24px;
-    background-color: white;
-    border: 1px solid #e5e0d5;
-    border-radius: 16px;
 }
 
 .admin-form h3 {
     margin: 0 0 8px 0;
 }
 
-.admin-form label {
-    display: block;
-    margin: 16px 0 6px 0;
-    font-weight: bold;
-    font-size: 14px;
-}
-
+.login-box input,
 .admin-form input[type="text"],
 .admin-form input[type="email"],
 .admin-form input[type="password"],
@@ -757,14 +726,10 @@ button.outline-button {
     font-size: 14px;
 }
 
+.login-box button:disabled,
 .admin-form button[type="submit"]:disabled {
     opacity: 0.6;
     cursor: wait;
-}
-
-.success {
-    color: #1b6e2d;
-    font-size: 14px;
 }
 
 /* ADMIN: TABELLER */
@@ -839,11 +804,9 @@ button.outline-button {
     .admin-page { padding: 24px 16px 40px; }
     .form-row { grid-template-columns: 1fr; }
     .admin-body .navbar { padding: 16px; gap: 12px; }
-    /* På mobil vises kun det første link (Forside / Se hjemmesiden), så der er plads */
     .admin-body .navbar nav a { margin: 0; white-space: nowrap; font-size: 13px; }
     .admin-body .logo { font-size: 14px; letter-spacing: 1px; white-space: nowrap; }
     .admin-body .navbar .button { padding: 8px 14px; font-size: 13px; white-space: nowrap; }
-    .admin-body .navbar nav a:not(:first-child) { display: none; }
     .admin-page .section-header { flex-wrap: wrap; gap: 16px; }
     .admin-body .hero { flex-direction: column; align-items: stretch; justify-content: flex-start; gap: 32px; padding: 32px 16px; }
     .admin-body .hero h1 { font-size: 36px; }

@@ -16,6 +16,11 @@ const STATUS_LABELS = {
     CLOSED: "Lukket"
 };
 
+const ROLE_LABELS = {
+    ADMIN: "Admin",
+    MEDARBEJDER: "Medarbejder"
+};
+
 // ---------- FÆLLES ----------
 
 // fetch med login. Ved 401 (fx forkert eller udløbet login) sendes man til login-siden
@@ -31,6 +36,8 @@ async function adminFetch(path, options = {}) {
 
     const response = await fetch(BACKEND_URL + path, { ...options, headers });
 
+    // Virker først, hvis backenden sender CORS-header på 401-svar.
+    // I dag fejler fetch i stedet, og siden viser "kunne ikke hentes".
     if (response.status === 401) {
         logout();
         throw new Error("Ikke logget ind");
@@ -70,7 +77,7 @@ function showMessage(element, text, type) {
 
 document.getElementById("logoutButton").addEventListener("click", logout);
 document.getElementById("currentUser").textContent =
-    sessionStorage.getItem("adminEmail") + " (" + (role === "ADMIN" ? "Admin" : "Medarbejder") + ")";
+    sessionStorage.getItem("adminEmail") + " (" + ROLE_LABELS[role] + ")";
 
 // ---------- FANER ----------
 
@@ -344,19 +351,9 @@ const userMessage = document.getElementById("userMessage");
 const userForm = document.getElementById("userForm");
 const userFormMessage = document.getElementById("userFormMessage");
 
-const ROLE_LABELS = {
-    ADMIN: "Admin",
-    MEDARBEJDER: "Medarbejder"
-};
-
 async function loadUsers() {
     try {
         const response = await adminFetch("/api/admin/users");
-        // 403 = man er logget ind, men ikke som ADMIN
-        if (response.status === 403) {
-            showMessage(userMessage, "Kun administratorer kan se brugere.", "error");
-            return;
-        }
         if (!response.ok) throw new Error("HTTP " + response.status);
 
         renderUsers(await response.json());
@@ -422,7 +419,7 @@ userForm.addEventListener("submit", async event => {
 // Start
 loadInquiries();
 loadReferences();
-// Kun ADMIN må hente brugere. Andre ville bare få 403
+// Kun ADMIN må hente brugere
 if (role === "ADMIN") {
     loadUsers();
 }
