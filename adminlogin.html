@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Log ind · Svanernes Entreprise</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="admin-body">
+
+<header class="navbar">
+    <a href="index.html" class="logo">SVANERNES</a>
+    <nav>
+        <a href="index.html">Forside</a>
+    </nav>
+    <a href="index.html" class="button">Til hjemmesiden</a>
+</header>
+
+<!-- Samme mørke hero som forsiden, med login-boksen i stedet for prisberegneren -->
+<main class="hero login-hero">
+    <div class="hero-text">
+        <p class="eyebrow">Kun for medarbejdere</p>
+        <h1>Log ind</h1>
+        <p>Se nye henvendelser fra kunder, og hold referencerne på hjemmesiden opdaterede.</p>
+    </div>
+
+    <form id="loginForm" class="price-box login-box" novalidate>
+        <h3>Medarbejderlogin</h3>
+
+        <label for="loginEmail">Email</label>
+        <input type="email" id="loginEmail" autocomplete="username" required>
+
+        <label for="loginPassword">Password</label>
+        <input type="password" id="loginPassword" autocomplete="current-password" required>
+
+        <button type="submit" id="loginButton">Log ind</button>
+        <p id="loginMessage" class="error" role="alert"></p>
+    </form>
+</main>
+
+<footer class="footer">
+    <strong>SVANERNES</strong>
+    <span>Svanernes Entreprise ApS · CVR 46731573</span>
+    <span>Kongevej 4, st. th., 2300 København S</span>
+</footer>
+
+<script src="adminlogin.js"></script>
+</body>
+</html>
